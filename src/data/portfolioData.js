@@ -1,5 +1,5 @@
 // All content is taken from Muhammad Salman's resume. Nothing here is invented.
-// Fields left empty (e.g. linkedin) are hidden in the UI until you fill them in.
+// Social links are hidden automatically if left empty.
 
 export const profile = {
   name: 'Muhammad Salman',
@@ -7,8 +7,8 @@ export const profile = {
   location: 'Karachi, Pakistan',
   email: 'm.salman25900@gmail.com',
   phone: '+92-315-240-3338',
-  linkedin: '', // add your LinkedIn URL, e.g. https://www.linkedin.com/in/your-handle
-  github: '', // add your GitHub URL if you want it shown
+  linkedin: 'https://www.linkedin.com/in/muhammad-salman-b85823158/',
+  github: 'https://github.com/salman2038',
   resume: '/Muhammad_Salman_Resume.pdf',
   tagline: 'WordPress development, technical SEO and web solutions.',
   roles: [
