@@ -7,8 +7,12 @@ import Projects from './components/Projects'
 import Education from './components/Education'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Marquee from './components/Marquee'
+import ScrollProgress from './components/ScrollProgress'
+import useTheme from './hooks/useTheme'
 
 export default function App() {
+  const { theme, toggle } = useTheme()
   return (
     <>
       <a
@@ -17,9 +21,11 @@ export default function App() {
       >
         Skip to content
       </a>
-      <Navbar />
+      <ScrollProgress />
+      <Navbar theme={theme} onToggleTheme={toggle} />
       <main>
         <Hero />
+        <Marquee />
         <About />
         <Experience />
         <Skills />

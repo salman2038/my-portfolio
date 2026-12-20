@@ -17,7 +17,7 @@ export default function Skills() {
                 <h3 className="text-sm font-semibold uppercase tracking-wider text-muted">{group.category}</h3>
                 <ul className="mt-4 flex flex-wrap gap-2">
                   {group.items.map((s) => (
-                    <li key={s} className="badge !bg-white shadow-sm transition hover:border-accent hover:text-accent">
+                    <li key={s} className="badge !bg-surface shadow-sm transition hover:border-accent hover:text-accent">
                       {s}
                     </li>
                   ))}

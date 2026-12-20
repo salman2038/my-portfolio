@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react'
 import { Download, Menu, X } from 'lucide-react'
 import { navLinks, profile } from '../data/portfolioData'
+import ThemeToggle from './ThemeToggle'
 
-export default function Navbar() {
+export default function Navbar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [active, setActive] = useState('home')
@@ -38,7 +39,7 @@ export default function Navbar() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition duration-300 ${
-        scrolled || open ? 'border-b border-line bg-white/85 backdrop-blur-md' : 'bg-transparent'
+        scrolled || open ? 'border-b border-line bg-surface/80 backdrop-blur-xl' : 'bg-transparent'
       }`}
     >
       <nav className="container-x flex h-16 items-center justify-between" aria-label="Main">
@@ -58,12 +59,13 @@ export default function Navbar() {
         </ul>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <a href={profile.resume} download className="btn-primary hidden !py-2 sm:inline-flex">
             <Download size={15} aria-hidden="true" /> Download Resume
           </a>
           <button
             type="button"
-            className="rounded-full border border-line bg-white p-2 lg:hidden"
+            className="rounded-full border border-line bg-surface p-2 lg:hidden"
             aria-label={open ? 'Close menu' : 'Open menu'}
             aria-expanded={open}
             aria-controls="mobile-menu"

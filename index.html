@@ -10,6 +10,15 @@
       content="Muhammad Salman is a WordPress developer and web development team lead from Karachi, Pakistan, specialising in custom themes, WooCommerce, SEO and performance optimisation."
     />
     <meta name="theme-color" content="#FAFAFA" />
+    <script>
+      // Apply saved/system theme before first paint to avoid a flash.
+      try {
+        var t = localStorage.getItem('theme')
+        if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+        }
+      } catch (e) {}
+    </script>
     <meta property="og:title" content="Muhammad Salman | WordPress Developer & Team Lead" />
     <meta
       property="og:description"

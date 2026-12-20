@@ -18,7 +18,7 @@ export default function SocialLinks({ className = '' }) {
             aria-label={label}
             title={label}
             {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white text-muted transition hover:border-accent hover:text-accent"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-surface text-muted transition hover:border-accent hover:text-accent"
           >
             <Icon size={17} aria-hidden="true" />
           </a>

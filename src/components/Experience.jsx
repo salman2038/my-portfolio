@@ -4,7 +4,7 @@ import Reveal from './Reveal'
 
 export default function Experience() {
   return (
-    <section id="experience" className="section border-y border-line bg-white">
+    <section id="experience" className="section border-y border-line bg-surface">
       <div className="container-x">
         <Reveal>
           <p className="eyebrow">Experience</p>
@@ -16,7 +16,7 @@ export default function Experience() {
             <li key={`${job.company}-${job.title}`} className="relative">
               <span
                 aria-hidden="true"
-                className={`absolute -left-[1.95rem] top-7 h-3 w-3 rounded-full border-2 border-white sm:-left-[2.95rem] ${
+                className={`absolute -left-[1.95rem] top-7 h-3 w-3 rounded-full border-2 border-surface sm:-left-[2.95rem] ${
                   i === 0 ? 'bg-accent ring-4 ring-accent/20' : 'bg-line'
                 }`}
               />

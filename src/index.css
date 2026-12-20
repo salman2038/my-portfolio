@@ -2,13 +2,33 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Theme tokens (RGB triplets so Tailwind opacity modifiers work) */
+:root {
+  --bg: 250 250 250;
+  --surface: 255 255 255;
+  --ink: 17 24 39;
+  --muted: 100 116 139;
+  --line: 229 231 235;
+  --accent: 99 91 255;
+  color-scheme: light;
+}
+.dark {
+  --bg: 9 9 11;
+  --surface: 17 17 20;
+  --ink: 244 244 245;
+  --muted: 161 161 170;
+  --line: 39 39 42;
+  --accent: 129 140 248;
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
   }
   body {
-    @apply bg-bg font-sans text-ink antialiased;
+    @apply bg-bg font-sans text-ink antialiased transition-colors duration-300;
   }
   h1,
   h2,
@@ -17,6 +37,9 @@
   }
   :focus-visible {
     @apply outline-2 outline-offset-2 outline-accent;
+  }
+  ::selection {
+    @apply bg-accent/25;
   }
 }
 
@@ -28,33 +51,58 @@
     @apply py-20 sm:py-28;
   }
   .eyebrow {
-    @apply mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+    @apply mb-3 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent;
+  }
+  .eyebrow::before {
+    content: '';
+    @apply h-px w-6 bg-accent/60;
   }
   .section-title {
     @apply text-3xl font-bold sm:text-4xl;
   }
   .card {
-    @apply rounded-2xl border border-line bg-white shadow-soft transition duration-300;
+    @apply rounded-2xl border border-line bg-surface shadow-soft transition duration-300;
   }
   .card-hover {
-    @apply hover:-translate-y-1 hover:border-accent/30 hover:shadow-lift;
+    @apply hover:-translate-y-1 hover:border-accent/40 hover:shadow-lift;
   }
   .btn {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition duration-200;
   }
   .btn-primary {
-    @apply btn bg-ink text-white hover:bg-accent;
+    @apply btn bg-ink text-bg hover:bg-accent hover:text-white;
   }
   .btn-ghost {
-    @apply btn border border-line bg-white text-ink hover:border-accent hover:text-accent;
+    @apply btn border border-line bg-surface text-ink hover:border-accent hover:text-accent;
   }
   .badge {
     @apply inline-flex items-center rounded-full border border-line bg-bg px-3 py-1 text-xs font-medium text-ink/80;
+  }
+  .gradient-text {
+    @apply bg-gradient-to-r from-accent to-sky-500 bg-clip-text text-transparent;
+  }
+  /* Decorative grid that fades out toward the edges */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(var(--line) / 0.7) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(var(--line) / 0.7) 1px, transparent 1px);
+    background-size: 44px 44px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+    mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%);
+  }
+  .bg-dots {
+    background-image: radial-gradient(rgb(var(--accent) / 0.25) 1px, transparent 1px);
+    background-size: 14px 14px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float,
+  .animate-ping {
+    animation: none !important;
   }
 }

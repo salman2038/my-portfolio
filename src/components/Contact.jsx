@@ -32,7 +32,7 @@ function Field({ id, label, error, children }) {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-line bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 aria-[invalid=true]:border-red-400'
+  'w-full rounded-xl border border-line bg-surface px-4 py-2.5 text-sm outline-none transition placeholder:text-muted/60 focus:border-accent focus:ring-4 focus:ring-accent/10 aria-[invalid=true]:border-red-400'
 
 export default function Contact() {
   const [values, setValues] = useState(empty)
@@ -63,7 +63,7 @@ export default function Contact() {
   ].filter(Boolean)
 
   return (
-    <section id="contact" className="section border-t border-line bg-white">
+    <section id="contact" className="section border-t border-line bg-surface">
       <div className="container-x grid gap-12 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <p className="eyebrow">Contact</p>
